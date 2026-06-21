@@ -1,0 +1,24 @@
+version: "3.9"
+
+# The "full stack." Grafana and the warehouse are commented out
+# because we don't have data volume to justify running them, but
+# they're here, ready, the moment we get our second customer.
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - SENTRY_DSN=set-this-before-day-1-somehow
+      - DATADOG_API_KEY=set-this-before-day-1-somehow
+      - POSTHOG_API_KEY=set-this-before-day-1-somehow
+
+  # grafana:
+  #   image: grafana/grafana
+  #   ports: ["3000:3000"]
+  #   # commented out: nobody has looked at a dashboard since launch day
+
+  # warehouse:
+  #   image: postgres:16
+  #   # commented out: 36,500 rows in dim_dates, 0 everywhere else
